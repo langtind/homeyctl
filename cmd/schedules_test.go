@@ -3,6 +3,7 @@ package cmd
 import (
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 
@@ -80,5 +81,27 @@ func TestParseSchedulesSortsByName(t *testing.T) {
 	}
 	if schedules[1].targetLabel() != "device/climate" {
 		t.Errorf("targetLabel = %q", schedules[1].targetLabel())
+	}
+}
+
+func TestReadJSONObject(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, content string) string {
+		p := dir + "/" + name
+		if err := os.WriteFile(p, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		return p
+	}
+
+	if _, err := readJSONObject(write("null.json", "null")); err == nil || !strings.Contains(err.Error(), "not null") {
+		t.Errorf("null: err = %v, want refusal", err)
+	}
+	if _, err := readJSONObject(write("array.json", "[]")); err == nil {
+		t.Error("array: want error")
+	}
+	obj, err := readJSONObject(write("empty.json", "{}"))
+	if err != nil || obj == nil {
+		t.Errorf("{}: obj = %v, err = %v; want empty map", obj, err)
 	}
 }

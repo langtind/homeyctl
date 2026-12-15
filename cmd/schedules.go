@@ -128,6 +128,9 @@ func readJSONObject(path string) (map[string]interface{}, error) {
 	if err := json.Unmarshal(data, &obj); err != nil {
 		return nil, fmt.Errorf("invalid JSON in %s: %w", path, err)
 	}
+	if obj == nil {
+		return nil, fmt.Errorf("%s must hold a JSON object, not null", path)
+	}
 	return obj, nil
 }
 
