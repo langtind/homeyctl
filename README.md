@@ -210,6 +210,25 @@ homeyctl moods update "Mood" --name "New"    # Update
 homeyctl moods delete "Mood"                 # Delete
 ```
 
+### Schedules
+
+Weekly time-based automation (Homey v13.6.0+). A schedule sets devices, moods,
+variables or users to a state in time windows, optionally only when conditions
+hold (presence, zone activity, variables, device values). Between events a
+target returns to its default state.
+
+```bash
+homeyctl schedules list                                  # List schedules
+homeyctl schedules get "Heating"                         # Schedule with its events
+homeyctl schedules create plan.json --disabled           # Create (format: schedules create --help)
+homeyctl schedules update "Heating" changes.json         # Partial update
+homeyctl schedules enable "Heating"                      # Enable / disable
+homeyctl schedules delete "Heating"                      # Delete
+homeyctl schedules targets                               # Targets and their default state
+homeyctl schedules default-state set homey:device:<id> state.json
+homeyctl schedules default-state unset homey:device:<id>
+```
+
 ### Weather
 
 Get weather information from Homey.
