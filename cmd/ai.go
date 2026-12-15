@@ -99,6 +99,9 @@ homeyctl apps settings list "App"        # List app settings
 # Smart Home Status
 homeyctl moods list                      # List moods
 homeyctl moods get "Mood"                # Get mood details
+homeyctl schedules list                  # List schedules (Homey v13.6+)
+homeyctl schedules get "Schedule"        # Get schedule with its events
+homeyctl schedules targets               # Targets with schedules and default state
 homeyctl dashboards list                 # List dashboards
 homeyctl dashboards get "Dashboard"
 homeyctl weather current                 # Current weather
@@ -192,6 +195,15 @@ homeyctl users delete "User"
 homeyctl moods create "Mood"
 homeyctl moods update "Mood" --name "New"
 homeyctl moods delete "Mood"
+
+# Schedules (format: homeyctl schedules create --help)
+homeyctl schedules create plan.json
+homeyctl schedules update "Schedule" changes.json
+homeyctl schedules enable "Schedule"
+homeyctl schedules disable "Schedule"
+homeyctl schedules delete "Schedule"
+homeyctl schedules default-state set homey:device:<id> state.json
+homeyctl schedules default-state unset homey:device:<id>
 
 # Dashboards
 homeyctl dashboards create "Dashboard"

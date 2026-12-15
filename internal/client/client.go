@@ -642,3 +642,44 @@ func (c *Client) DeleteEnergyReports() error {
 func (c *Client) GetEnergyCurrency() (json.RawMessage, error) {
 	return c.doRequest("GET", "/api/manager/energy/currency", nil)
 }
+
+// Schedules
+
+const schedulesPath = "/api/manager/schedules"
+
+func (c *Client) GetSchedules() (json.RawMessage, error) {
+	return c.doRequest("GET", schedulesPath+"/schedule", nil)
+}
+
+func (c *Client) GetSchedule(id string) (json.RawMessage, error) {
+	return c.doRequest("GET", schedulesPath+"/schedule/"+url.PathEscape(id), nil)
+}
+
+func (c *Client) CreateSchedule(schedule map[string]interface{}) (json.RawMessage, error) {
+	return c.doRequest("POST", schedulesPath+"/schedule", schedule)
+}
+
+func (c *Client) UpdateSchedule(id string, updates map[string]interface{}) (json.RawMessage, error) {
+	return c.doRequest("PUT", schedulesPath+"/schedule/"+url.PathEscape(id), updates)
+}
+
+func (c *Client) DeleteSchedule(id string) error {
+	_, err := c.doRequest("DELETE", schedulesPath+"/schedule/"+url.PathEscape(id), nil)
+	return err
+}
+
+func (c *Client) GetScheduleTargets() (json.RawMessage, error) {
+	return c.doRequest("GET", schedulesPath+"/scheduletarget", nil)
+}
+
+// SetScheduleTargetDefaultState sets the state a target returns to when no
+// event is active. targetURI looks like homey:device:<id>.
+func (c *Client) SetScheduleTargetDefaultState(targetURI string, state map[string]interface{}) error {
+	_, err := c.doRequest("PUT", schedulesPath+"/scheduletarget/"+url.PathEscape(targetURI)+"/default-state", state)
+	return err
+}
+
+func (c *Client) UnsetScheduleTargetDefaultState(targetURI string) error {
+	_, err := c.doRequest("DELETE", schedulesPath+"/scheduletarget/"+url.PathEscape(targetURI)+"/default-state", nil)
+	return err
+}

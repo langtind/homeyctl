@@ -68,6 +68,8 @@ var availableScopes = []string{
 	"homey.mood.set",
 	"homey.notifications", // Notifications full access
 	"homey.notifications.readonly",
+	"homey.schedule", // Schedule full access
+	"homey.schedule.readonly",
 	"homey.reminder", // Reminder full access
 	"homey.reminder.readonly",
 	"homey.presence", // Presence full access
